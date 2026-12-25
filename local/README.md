@@ -11,4 +11,5 @@ npm test           # headless smoke test (port 18800)
 
 - `settings.js` – local equivalent of `../bluemix-settings.js` (file storage, no VCAP_*)
 - `userDir/flows.json` – seed flow (inject → function → switch → debug)
-- Custom nodes placed in `../nodes/` are loaded automatically.
+- Custom nodes in `../nodes/` (e.g. `temp-alert`) are loaded automatically.
+- `npm test` = smoke test + mocha unit tests for `temp-alert`.

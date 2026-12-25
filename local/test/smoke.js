@@ -6,7 +6,7 @@ const path = require("path");
 
 const PORT = 18800;
 const get = (p) => new Promise((res, rej) =>
-  http.get({ host: "127.0.0.1", port: PORT, path: p }, r => {
+  http.get({ host: "127.0.0.1", port: PORT, path: p, headers: { Accept: "application/json" } }, r => {
     let b = ""; r.on("data", d => b += d); r.on("end", () => res({ status: r.statusCode, body: b }));
   }).on("error", rej));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -25,6 +25,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const list = Array.isArray(flows) ? flows : flows.flows;
     check("seeded flow loaded (6 items)", list && list.length === 6);
     check("welcome page served at /", (await get("/")).status === 200);
+    const types = JSON.parse((await get("/red/nodes")).body.toString());
+    check("temp-alert node registered", JSON.stringify(types).indexOf("temp-alert") !== -1);
   } catch (e) { console.error(e); failed++; }
   p.kill();
   process.exit(failed ? 1 : 0);
