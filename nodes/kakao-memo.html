@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('kakao-memo', {
+    category: 'output',
+    color: '#FEE500',
+    defaults: {
+        name: { value: "" },
+        prefix: { value: "[seednet]" },
+        linkUrl: { value: "" }
+    },
+    credentials: {
+        accessToken: { type: "password" },
+        restApiKey: { type: "password" },
+        refreshToken: { type: "password" }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: "envelope.png",
+    align: "right",
+    label: function() { return this.name || "KakaoTalk memo"; }
+});
+</script>
+
+<script type="text/html" data-template-name="kakao-memo">
+    <div class="form-row"><label for="node-input-name">Name</label><input type="text" id="node-input-name"></div>
+    <div class="form-row"><label for="node-input-prefix">Prefix</label><input type="text" id="node-input-prefix"></div>
+    <div class="form-row"><label for="node-input-linkUrl">Link URL</label><input type="text" id="node-input-linkUrl" placeholder="https://..."></div>
+    <div class="form-row"><label for="node-input-accessToken">Access token</label><input type="password" id="node-input-accessToken"></div>
+    <div class="form-row"><label for="node-input-restApiKey">REST API key</label><input type="password" id="node-input-restApiKey"></div>
+    <div class="form-row"><label for="node-input-refreshToken">Refresh token</label><input type="password" id="node-input-refreshToken"></div>
+    <div class="form-tips">REST API key and refresh token are optional; with them an expired access token is renewed automatically. The Kakao app needs the <code>talk_message</code> scope.</div>
+</script>
+
+<script type="text/html" data-help-name="kakao-memo">
+    <p>Sends a KakaoTalk "send to me" message. Connect it to the outputs of a <code>temp-alert</code> node and the alert / recovery is formatted automatically. Any other string payload is sent as-is.</p>
+</script>

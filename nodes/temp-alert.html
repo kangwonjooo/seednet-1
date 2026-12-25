@@ -1,0 +1,36 @@
+<script type="text/javascript">
+RED.nodes.registerType('temp-alert', {
+    category: 'function',
+    color: '#FDD0A2',
+    defaults: {
+        name: { value: "" },
+        property: { value: "payload", required: true },
+        threshold: { value: 40, required: true, validate: RED.validators.number() },
+        hysteresis: { value: 2, validate: RED.validators.number() },
+        cooldown: { value: 60, validate: RED.validators.number() }
+    },
+    inputs: 1,
+    outputs: 2,
+    outputLabels: ["alert", "recovered"],
+    icon: "alert.png",
+    label: function() { return this.name || "temp alert > " + this.threshold; }
+});
+</script>
+
+<script type="text/html" data-template-name="temp-alert">
+    <div class="form-row"><label for="node-input-name">Name</label><input type="text" id="node-input-name"></div>
+    <div class="form-row"><label for="node-input-property">Property</label><input type="text" id="node-input-property"></div>
+    <div class="form-row"><label for="node-input-threshold">Threshold</label><input type="number" id="node-input-threshold"></div>
+    <div class="form-row"><label for="node-input-hysteresis">Hysteresis</label><input type="number" id="node-input-hysteresis"></div>
+    <div class="form-row"><label for="node-input-cooldown">Cooldown (s)</label><input type="number" id="node-input-cooldown"></div>
+</script>
+
+<script type="text/html" data-help-name="temp-alert">
+    <p>Sends an alert when the temperature exceeds the threshold.</p>
+    <h3>Outputs</h3>
+    <ol>
+        <li><b>alert</b> – first time the value exceeds the threshold, then again every <i>cooldown</i> seconds while it stays high.</li>
+        <li><b>recovered</b> – value dropped to <i>threshold − hysteresis</i> or lower.</li>
+    </ol>
+    <p><code>msg.payload</code> = <code>{state, temp, threshold, ts}</code></p>
+</script>
