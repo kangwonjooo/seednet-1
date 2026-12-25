@@ -4,7 +4,7 @@
   "description": "Local Node-RED test environment (no Bluemix/Cloudant needed)",
   "scripts": {
     "start": "node node_modules/node-red/red.js --settings ./settings.js --userDir ./userDir",
-    "test": "node test/smoke.js && mocha test/temp-alert.test.js"
+    "test": "node test/smoke.js && mocha test/*.test.js"
   },
   "dependencies": {
     "node-red": "^4.0.0"

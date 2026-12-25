@@ -1,8 +1,108 @@
 [
-  {"id":"tab1","type":"tab","label":"Local Test"},
-  {"id":"inj1","type":"inject","z":"tab1","name":"45C sample","props":[{"p":"payload"}],"repeat":"","once":false,"payload":"{\"d\":{\"temp\":45}}","payloadType":"json","x":120,"y":80,"wires":[["ta1"]]},
-  {"id":"inj2","type":"inject","z":"tab1","name":"30C sample","props":[{"p":"payload"}],"repeat":"","once":false,"payload":"{\"d\":{\"temp\":30}}","payloadType":"json","x":120,"y":140,"wires":[["ta1"]]},
-  {"id":"ta1","type":"temp-alert","z":"tab1","name":"","property":"payload.d.temp","threshold":40,"hysteresis":2,"cooldown":60,"x":330,"y":110,"wires":[["dbgHot"],["dbgOk"]]},
-  {"id":"dbgHot","type":"debug","z":"tab1","name":"ALERT","active":true,"complete":"payload","x":530,"y":90,"wires":[]},
-  {"id":"dbgOk","type":"debug","z":"tab1","name":"recovered","active":true,"complete":"payload","x":540,"y":130,"wires":[]}
+  {
+    "id": "tab1",
+    "type": "tab",
+    "label": "Local Test"
+  },
+  {
+    "id": "inj1",
+    "type": "inject",
+    "z": "tab1",
+    "name": "45C sample",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "once": false,
+    "payload": "{\"d\":{\"temp\":45}}",
+    "payloadType": "json",
+    "x": 120,
+    "y": 80,
+    "wires": [
+      [
+        "ta1"
+      ]
+    ]
+  },
+  {
+    "id": "inj2",
+    "type": "inject",
+    "z": "tab1",
+    "name": "30C sample",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "once": false,
+    "payload": "{\"d\":{\"temp\":30}}",
+    "payloadType": "json",
+    "x": 120,
+    "y": 140,
+    "wires": [
+      [
+        "ta1"
+      ]
+    ]
+  },
+  {
+    "id": "ta1",
+    "type": "temp-alert",
+    "z": "tab1",
+    "name": "",
+    "property": "payload.d.temp",
+    "threshold": 40,
+    "hysteresis": 2,
+    "cooldown": 60,
+    "x": 330,
+    "y": 110,
+    "wires": [
+      [
+        "dbgHot",
+        "kk1"
+      ],
+      [
+        "dbgOk",
+        "kk1"
+      ]
+    ]
+  },
+  {
+    "id": "dbgHot",
+    "type": "debug",
+    "z": "tab1",
+    "name": "ALERT",
+    "active": true,
+    "complete": "payload",
+    "x": 530,
+    "y": 90,
+    "wires": []
+  },
+  {
+    "id": "dbgOk",
+    "type": "debug",
+    "z": "tab1",
+    "name": "recovered",
+    "active": true,
+    "complete": "payload",
+    "x": 540,
+    "y": 130,
+    "wires": []
+  },
+  {
+    "id": "kk1",
+    "type": "kakao-memo",
+    "z": "tab1",
+    "name": "",
+    "prefix": "[seednet]",
+    "linkUrl": "",
+    "x": 560,
+    "y": 110,
+    "wires": [
+      []
+    ]
+  }
 ]

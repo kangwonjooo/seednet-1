@@ -23,10 +23,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     check("Node-RED starts and admin API answers", up);
     const flows = JSON.parse((await get("/red/flows")).body);
     const list = Array.isArray(flows) ? flows : flows.flows;
-    check("seeded flow loaded (6 items)", list && list.length === 6);
+    check("seeded flow loaded (7 items)", list && list.length === 7);
     check("welcome page served at /", (await get("/")).status === 200);
     const types = JSON.parse((await get("/red/nodes")).body.toString());
     check("temp-alert node registered", JSON.stringify(types).indexOf("temp-alert") !== -1);
+    check("kakao-memo node registered", JSON.stringify(types).indexOf("kakao-memo") !== -1);
   } catch (e) { console.error(e); failed++; }
   p.kill();
   process.exit(failed ? 1 : 0);
