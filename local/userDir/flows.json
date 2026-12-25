@@ -1,0 +1,8 @@
+[
+  {"id":"tab1","type":"tab","label":"Local Test"},
+  {"id":"inj1","type":"inject","z":"tab1","name":"sample sensor","props":[{"p":"payload"}],"repeat":"","once":false,"payload":"{\"d\":{\"temp\":45}}","payloadType":"json","x":130,"y":80,"wires":[["fn1"]]},
+  {"id":"fn1","type":"function","z":"tab1","name":"temp","func":"return {payload: msg.payload.d.temp};","outputs":1,"x":300,"y":80,"wires":[["sw1"]]},
+  {"id":"sw1","type":"switch","z":"tab1","name":"temp thresh","property":"payload","rules":[{"t":"lte","v":"40","vt":"num"},{"t":"gt","v":"40","vt":"num"}],"outputs":2,"x":460,"y":80,"wires":[["dbgOk"],["dbgHot"]]},
+  {"id":"dbgOk","type":"debug","z":"tab1","name":"normal","active":true,"complete":"payload","x":640,"y":60,"wires":[]},
+  {"id":"dbgHot","type":"debug","z":"tab1","name":"HIGH TEMP","active":true,"complete":"payload","x":650,"y":100,"wires":[]}
+]

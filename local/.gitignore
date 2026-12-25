@@ -1,0 +1,7 @@
+node_modules/
+userDir/node_modules/
+userDir/.config*
+userDir/.flows*
+userDir/flows_cred.json
+userDir/.sessions.json
+userDir/context/
